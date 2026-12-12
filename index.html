@@ -387,6 +387,126 @@ body{font-family:'Jua','Noto Sans KR',sans-serif;font-synthesis:none;letter-spac
 .a-lv{font-size:.66rem;font-weight:900;color:#fff;background:#7950f2;border-radius:8px;padding:0 6px;margin-top:1px;}
 .col-card.r5{background:#efe4ff;}
 .shake-screen{animation:shake .35s;}
+/* ══ 받아쓰기 보스전 ══ */
+/* 기존 앱의 .btn .node .arena 등 같은 이름 스타일이 보스전 안으로 번지지 않게 되돌림 */
+#bb-app :where(.arena,.boss,.btn,.empty,.locked,.node,.sp){all:revert}
+#dictBossScreen #bb-app{width:100%;min-height:calc(100vh - 60px)}
+
+#bb-app{--pink:#ff8fb8;--pink2:#ffd6e7;--sky:#8fd3ff;--mint:#7fe0b8;--lemon:#ffe27a;--grape:#b79cff;--ink:#4a3b55;--soft:#8a7a96;
+  font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);
+  max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;
+  background:radial-gradient(circle at 20% 10%,#fff6fb 0,#ffe9f3 40%,#e9f4ff 100%);-webkit-tap-highlight-color:transparent}
+#bb-app *{box-sizing:border-box}
+#bb-app button{font-family:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+#bb-app .scr{padding:16px 16px 40px}
+#bb-app .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+#bb-app .pill{background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+#bb-app h1{font-size:24px;margin:4px 0 2px;letter-spacing:-.5px}
+#bb-app .sub{color:var(--soft);font-size:15px;margin:0 0 14px}
+#bb-app .card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 4px 0 rgba(180,140,190,.18);margin-bottom:14px}
+#bb-app .btn{display:block;width:100%;padding:16px;border-radius:18px;font-size:20px;font-weight:800;background:var(--pink);color:#fff;
+  box-shadow:0 5px 0 #e0679a;transition:transform .08s}
+#bb-app .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #e0679a}
+#bb-app .btn.sky{background:#5bbcf5;box-shadow:0 5px 0 #3a97cf}
+#bb-app .btn.mint{background:#3ccf95;box-shadow:0 5px 0 #25a574}
+#bb-app .btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 #e6d9ee;font-size:17px}
+#bb-app .btn.small{font-size:16px;padding:11px}
+#bb-app .row{display:flex;gap:10px}
+#bb-app .row>*{flex:1}
+#bb-app .dday{display:inline-block;background:var(--lemon);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+#bb-app .banner{border-radius:22px;padding:14px 16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;font-weight:700}
+#bb-app .banner.review{background:#e7f8ff;border:3px dashed var(--sky)}
+#bb-app .banner.eve{background:#fff3c4;border:3px dashed #f5c400}
+#bb-app .banner .em{font-size:34px}
+#bb-app .banner .grow{flex:1}
+#bb-app .banner button{background:#fff;border-radius:14px;padding:10px 12px;font-weight:800;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+/* map */
+#bb-app .map{position:relative;padding:6px 0 10px}
+#bb-app .map:before{content:"";position:absolute;left:50%;top:30px;bottom:40px;border-left:6px dotted #ffc2da;transform:translateX(-3px)}
+#bb-app .node{position:relative;display:flex;align-items:center;gap:12px;background:#fff;border-radius:22px;padding:10px 14px;margin:0 0 16px;
+  width:86%;box-shadow:0 4px 0 rgba(180,140,190,.2);text-align:left}
+#bb-app .node:nth-child(odd){margin-left:auto}
+#bb-app .node .mini{width:64px;height:58px;flex:none}
+#bb-app .node .nm{font-weight:800;font-size:18px}
+#bb-app .node .ds{font-size:14px;color:var(--soft)}
+#bb-app .node .st{margin-left:auto;font-size:26px}
+#bb-app .node.locked{opacity:.55;filter:grayscale(.7)}
+#bb-app .node.boss{width:100%;margin-left:0;background:linear-gradient(135deg,#f3ecff,#ffe3f0);border:3px solid var(--grape)}
+#bb-app .node.boss .mini{width:84px;height:76px}
+#bb-app .stickers{display:flex;gap:6px;flex-wrap:wrap;font-size:26px;min-height:30px}
+#bb-app .empty{text-align:center;padding:30px 10px}
+#bb-app .empty .big{font-size:60px}
+#bb-app .parentlink{display:block;margin:18px auto 0;background:none;color:var(--soft);font-size:15px;text-decoration:underline}
+/* battle */
+#bb-app .arena{position:relative;background:linear-gradient(#cfeeff,#f4fbff 70%,#d9f5d0 70%);border-radius:26px;height:250px;margin-bottom:12px;overflow:hidden}
+#bb-app .arena.bossbg{background:linear-gradient(#e6d9ff,#fbefff 70%,#ffd9ea 70%)}
+#bb-app .arena .mname{position:absolute;left:12px;top:10px;font-weight:800;font-size:15px;background:rgba(255,255,255,.85);border-radius:12px;padding:4px 10px}
+#bb-app .hp{position:absolute;left:12px;right:12px;top:40px;height:16px;background:#fff;border-radius:10px;overflow:hidden;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+#bb-app .hp i{display:block;height:100%;background:linear-gradient(90deg,#ff7aa8,#ffb36b);border-radius:8px;transition:width .5s}
+#bb-app .mon{position:absolute;left:50%;bottom:18px;width:170px;height:153px;margin-left:-85px;animation:bb-bob 2.2s ease-in-out infinite}
+#bb-app .bossbg .mon{width:200px;height:180px;margin-left:-100px;bottom:10px}
+#bb-app .mon svg{width:100%;height:100%;overflow:visible}
+#bb-app .mon.hit{animation:bb-hit .55s}
+#bb-app .mon.hit svg{filter:brightness(1.35) saturate(1.2)}
+#bb-app .mon.eat{animation:bb-eat .7s}
+#bb-app .mon.out{animation:bb-out 1.3s forwards}
+#bb-app .bubble{position:absolute;right:10px;top:66px;max-width:58%;background:#fff;border-radius:16px;padding:8px 11px;font-size:14px;font-weight:700;
+  box-shadow:0 3px 0 rgba(0,0,0,.07);animation:bb-pop .25s}
+#bb-app .combo{position:absolute;left:12px;top:68px;font-weight:900;color:#ff6f9f;font-size:18px;text-shadow:0 2px 0 #fff}
+#bb-app .dmg{position:absolute;left:50%;top:90px;font-size:30px;font-weight:900;color:#ff4f8a;text-shadow:0 2px 0 #fff;animation:bb-float .9s forwards;pointer-events:none}
+#bb-app .prog{display:flex;gap:5px;justify-content:center;margin:2px 0 10px;flex-wrap:wrap}
+#bb-app .prog b{width:12px;height:12px;border-radius:50%;background:#eadcf1}
+#bb-app .prog b.ok{background:var(--mint)}
+#bb-app .prog b.now{background:var(--pink);transform:scale(1.3)}
+#bb-app .ask .lbl{font-weight:800;font-size:17px;margin-bottom:10px}
+#bb-app .hear{display:flex;gap:10px;margin-bottom:12px}
+#bb-app .hear button{flex:1;background:#fff4c9;border-radius:16px;padding:12px 6px;font-size:18px;font-weight:800;box-shadow:0 4px 0 #f2d36b}
+#bb-app .hear button.slow{background:#e5f6ff;box-shadow:0 4px 0 #a6d8f5}
+#bb-app .hint{background:#f6f0ff;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:20px;letter-spacing:2px;font-weight:700;text-align:center;word-break:keep-all}
+#bb-app .hint small{display:block;font-size:13px;letter-spacing:0;color:var(--soft);font-weight:600;margin-bottom:2px}
+#bb-app .ans{width:100%;font-size:24px;padding:14px;border-radius:16px;border:3px solid #f0dcea;outline:none;font-family:inherit;color:var(--ink);background:#fffdfe;margin-bottom:12px}
+#bb-app .ans:focus{border-color:var(--pink)}
+#bb-app .ans.shake{animation:bb-hit .4s}
+#bb-app .sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;background:rgba(74,59,85,.35);top:0;align-items:flex-end;animation:bb-fade .2s}
+#bb-app .sheet .in{background:#fff;width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:20px 18px 28px;animation:bb-up .3s}
+#bb-app .sheet h2{margin:0 0 6px;font-size:21px}
+#bb-app .target{font-size:23px;font-weight:800;background:#fff7d6;border-radius:14px;padding:12px;margin:10px 0;line-height:1.6;word-break:keep-all}
+#bb-app .target .miss{color:#ff3d7f;background:#ffe0ec;border-radius:5px;padding:0 1px}
+#bb-app .target .miss.sp{font-size:15px;vertical-align:super}
+#bb-app .mine{color:var(--soft);font-size:16px;margin-bottom:10px;word-break:keep-all}
+#bb-app .tip{background:#eafaf2;border-radius:12px;padding:8px 10px;font-size:14px;margin-top:8px}
+#bb-app .center{text-align:center}
+#bb-app .result .big{font-size:64px}
+#bb-app .stat{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:2px dashed #f2e6ef;font-size:17px}
+#bb-app .stat:last-child{border:0}
+#bb-app .stat b{font-size:19px}
+/* parent */
+#bb-app label{display:block;font-weight:800;margin:12px 0 6px}
+#bb-app textarea,#bb-app input[type=date],#bb-app input[type=text],#bb-app input[type=number]{width:100%;font-family:inherit;font-size:17px;border-radius:14px;border:2px solid #ead9e6;padding:10px;color:var(--ink);background:#fff}
+#bb-app textarea{min-height:190px;line-height:1.6}
+#bb-app .toggle{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f3e9f0;font-size:16px}
+#bb-app .toggle input{width:24px;height:24px}
+#bb-app .slist{font-size:15px;line-height:1.5}
+#bb-app .slist div{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #f5edf2}
+#bb-app .slist .tag{flex:none;font-size:12px;font-weight:800;border-radius:8px;padding:2px 7px;height:fit-content}
+#bb-app .tag.stable{background:#d9f7ea;color:#1c8a5e}
+#bb-app .tag.shaky{background:#ffe0ec;color:#d0336c}
+#bb-app .tag.new{background:#eee;color:#777}
+#bb-app pre.sum{white-space:pre-wrap;background:#f7f3fa;border-radius:14px;padding:12px;font-family:inherit;font-size:15px;line-height:1.5;margin:8px 0}
+#bb-app .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;z-index:60;font-size:15px;animation:bb-pop .2s;max-width:90%}
+#bb-app .cf{position:fixed;top:-20px;width:9px;height:14px;border-radius:3px;z-index:50;animation:bb-fall linear forwards;pointer-events:none}
+#bb-app .shot{position:fixed;z-index:40;font-size:34px;pointer-events:none;animation:bb-shoot .45s ease-in forwards}
+@keyframes bb-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bb-hit{0%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-6deg)}40%{transform:translateX(10px) rotate(6deg)}60%{transform:translateX(-6px)}100%{transform:none}}
+@keyframes bb-eat{0%{transform:scale(1)}30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.1)}100%{transform:scale(1)}}
+@keyframes bb-out{0%{transform:none}30%{transform:scale(1.1) rotate(-10deg)}100%{transform:translateY(-40px) rotate(540deg) scale(0);opacity:0}}
+@keyframes bb-pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bb-float{from{transform:translate(-50%,0);opacity:1}to{transform:translate(-50%,-50px);opacity:0}}
+@keyframes bb-fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes bb-shoot{to{transform:translate(var(--dx),var(--dy)) scale(.5) rotate(360deg);opacity:.2}}
+@keyframes bb-fade{from{opacity:0}}
+@keyframes bb-up{from{transform:translateY(60%)}}
+
 </style>
 </head>
 <body>
@@ -428,6 +548,7 @@ body{font-family:'Jua','Noto Sans KR',sans-serif;font-synthesis:none;letter-spac
         <button class="h-tile" style="--tc:#3a9be0;" onclick="showScreen('subjectMenu')"><span class="te">📚</span><span class="tn">자유 공부</span><span class="ts">과목 골라서 풀기</span></button>
         <button class="h-tile" style="--tc:#f25f5f;" onclick="showScreen('collectionScreen')"><span class="te">👾</span><span class="tn">도감·상점</span><span class="ts" id="tDex">0마리 발견</span></button>
         <button class="h-tile" style="--tc:#a35cf0;" onclick="showScreen('badgesScreen')"><span class="te">🏆</span><span class="tn">배지·스티커</span><span class="ts" id="tBadge">0개 모음</span></button>
+        <button class="h-tile" style="--tc:#ff6fa8;grid-column:span 2;" onclick="showScreen('dictBossScreen')"><span class="te">🎤</span><span class="tn">받아쓰기 보스전</span><span class="ts" id="tBoss">이번 주 급수표로 놀기</span></button>
       </div>
       <button class="h-parent" onclick="openParent()">👨‍👩‍👧 부모님 확인</button>
     </div>
@@ -589,6 +710,11 @@ body{font-family:'Jua','Noto Sans KR',sans-serif;font-synthesis:none;letter-spac
 </div>
 
 <!-- PARENT -->
+<div id="dictBossScreen" class="screen">
+  <div class="phdr"><button class="bbtn" onclick="bbLeave()">←</button><div class="ptitle">🎤 받아쓰기 보스전</div></div>
+  <div id="bb-app"></div>
+</div>
+
 <div id="parentScreen" class="screen">
   <div class="phdr"><button class="bbtn" onclick="showScreen('homeScreen')">←</button><div class="ptitle">👨‍👩‍👧 부모님 대시보드</div></div>
   <div class="sgrid">
@@ -605,6 +731,15 @@ body{font-family:'Jua','Noto Sans KR',sans-serif;font-synthesis:none;letter-spac
   <div class="wlist" id="pWeak"></div>
   <div class="sectitle">📋 최근 학습 기록</div>
   <div class="hlist" id="pHist"></div>
+  <div class="notifysec"><div class="ncard">
+    <div style="font-weight:900;margin-bottom:10px;">🔐 기록 저장소 연결</div>
+    <div style="font-size:.8rem;color:#888;margin-bottom:10px;">기기마다 한 번만 입력하면 돼요. 비밀번호는 이 기기에만 저장돼요.</div>
+    <input class="ninput" type="password" id="pbPwInput" placeholder="앱 계정 비밀번호" autocomplete="off"/>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="bnot" onclick="savePbPw()">🔗 연결</button>
+    </div>
+    <div id="pbPwLog" style="margin-top:8px;font-size:.8rem;color:#888;"></div>
+  </div></div>
   <div class="notifysec"><div class="ncard">
     <div style="font-weight:900;margin-bottom:10px;">📱 텔레그램 알림 설정</div>
     <div style="font-size:.8rem;color:#888;margin-bottom:10px;">아이가 공부를 마치면 텔레그램으로 알림을 보내요. 봇 토큰과 Chat ID를 입력하세요.</div>
@@ -860,6 +995,7 @@ function showScreen(id){
   if(id==='badgesScreen') renderBadges();
   if(id==='collectionScreen') renderCollection();
   if(id==='mapScreen') renderMap();
+  if(id==='dictBossScreen' && window.BB) BB.mount(document.getElementById('bb-app'));
 }
 function getMusicBack(subj){ return MUSIC_SUBJS.includes(subj)?'musicMenu':'subjectMenu'; }
 function goBack(){ stopTimer(); if(stageRun){ stageRun=null; showScreen('mapScreen'); return; } showScreen(getMusicBack(curSubject)); }
@@ -903,6 +1039,7 @@ function updateHomeUI(){
   set('tMission',MISSIONS.filter(m=>(missionProgress[m.id]||0)>=m.target).length+'/'+MISSIONS.length+' 완료');
   set('tDex',MONSTERS.filter(m=>monDex[m.id]).length+'/'+MONSTERS.length+' 발견');
   set('tBadge','배지 '+earnedBadges.length+' · 스티커 '+stickers.length);
+  set('tBoss',bbTileText());
   set('homeBubble',homeBubbleText());
   document.getElementById('homeStreak').textContent=`🔥 ${streak}일 연속`;
   document.getElementById('homeCharLevel').textContent=`${ch.emoji} ${ch.name}`;
@@ -2559,7 +2696,7 @@ function savePin(){
 // 데이터 백업
 function backupData(){
   const data={};
-  ['sh','ss','eb','st','ts','streak','lsd','wn','coins','mdex','pets','pet','adv','petxp'].forEach(k=>{
+  ['sh','ss','eb','st','ts','streak','lsd','wn','coins','mdex','pets','pet','adv','petxp'].concat(BB_SYNC_KEYS).forEach(k=>{
     const v=localStorage.getItem(k);
     if(v!==null)data[k]=v;
   });
@@ -2597,6 +2734,16 @@ function restoreData(event){
     }
   };
   reader.readAsText(file);
+}
+async function savePbPw(){
+  const el=document.getElementById('pbPwInput'), log=document.getElementById('pbPwLog');
+  const v=(el.value||'').trim();
+  if(!v){ log.textContent='⚠️ 비밀번호를 입력해주세요.'; return; }
+  try{ localStorage.setItem('pb_pw', v); }catch(e){}
+  el.value='';
+  log.textContent='연결 중...';
+  await pbLogin();
+  log.textContent = pbOnline ? '✅ 연결됐어요! 기록이 저장소에 저장돼요.' : '⚠️ 연결이 안 됐어요. 비밀번호를 다시 확인해주세요.';
 }
 function saveNotify(){
   const token=document.getElementById('tgToken').value.trim();
@@ -2654,6 +2801,51 @@ function confetti(){
   setTimeout(()=>wrap.innerHTML='',4500);
 }
 
+// ══════════════════════════════════════════
+//  받아쓰기 보스전 연결 (도우미)
+// ══════════════════════════════════════════
+const BB_SYNC_KEYS=['bb_week','bb_srs','bb_progress','bb_settings','bb_history','bb_report_sent'];
+function bbSnapshot(){
+  const o={}; BB_SYNC_KEYS.forEach(k=>{ try{ const v=localStorage.getItem(k); if(v!==null) o[k]=v; }catch(e){} }); return o;
+}
+function bbApplySnapshot(snap){
+  if(!snap||typeof snap!=='object') return;
+  BB_SYNC_KEYS.forEach(k=>{ if(typeof snap[k]==='string'){ try{ localStorage.setItem(k,snap[k]); }catch(e){} } });
+}
+function bbTileText(){
+  let w=null; try{ w=JSON.parse(localStorage.getItem('bb_week')||'null'); }catch(e){}
+  if(!w||!w.testDate) return '급수표를 넣으면 시작!';
+  const t=(window.BB&&BB._today)?BB._today():localDateKey(new Date());
+  const d=Math.round((new Date(w.testDate+'T00:00:00')-new Date(t+'T00:00:00'))/864e5);
+  if(d>0) return '시험까지 D-'+d;
+  if(d===0) return '오늘 시험! 화이팅';
+  return '다음 주 급수표를 넣어 주세요';
+}
+function bbLeave(){
+  try{ if(window.speechSynthesis) speechSynthesis.cancel(); }catch(e){}
+  showScreen('homeScreen');
+}
+// 부모 비밀번호를 정해 두었으면 같은 비밀번호로 확인 (안 정했으면 보스전 자체 곱셈 확인)
+function bbPinGate(correctPin){
+  return new Promise(res=>{
+    const ov=document.createElement('div');ov.className='overlay';
+    const box=document.createElement('div');box.className='badge-popup';box.style.maxWidth='300px';
+    box.innerHTML='<div style="font-size:2.5rem;margin-bottom:8px;">🔒</div>'+
+      '<div style="font-size:1.1rem;font-weight:900;margin-bottom:12px;">부모님 비밀번호</div>'+
+      '<input type="password" inputmode="numeric" id="bbPinInput" maxlength="4" placeholder="****" style="width:120px;text-align:center;font-size:1.5rem;letter-spacing:8px;padding:10px;border:3px solid #C77DFF;border-radius:12px;outline:none;margin-bottom:12px;"/>'+
+      '<div id="bbPinErr" style="font-size:.8rem;color:#FF6B6B;min-height:18px;margin-bottom:8px;"></div>'+
+      '<div style="display:flex;gap:8px;"><button class="btn btn-sm btn-w" id="bbPinCancel" style="flex:1;">취소</button><button class="btn btn-sm btn-p" id="bbPinOk" style="flex:1;">확인</button></div>';
+    document.body.appendChild(ov);document.body.appendChild(box);
+    const inp=document.getElementById('bbPinInput');inp.focus();
+    const done=v=>{ov.remove();box.remove();res(v);};
+    document.getElementById('bbPinCancel').onclick=()=>done(false);
+    ov.onclick=()=>done(false);
+    const check=()=>{ if(inp.value===correctPin) done(true); else { document.getElementById('bbPinErr').textContent='비밀번호가 틀려요'; inp.value=''; inp.focus(); } };
+    document.getElementById('bbPinOk').onclick=check;
+    inp.onkeydown=e=>{ if(e.key==='Enter') check(); };
+  });
+}
+
 load();updateHomeUI();
 try{const tt=localStorage.getItem('tg_token'),tc=localStorage.getItem('tg_chat');if(tt&&document.getElementById('tgToken'))document.getElementById('tgToken').value=tt;if(tc&&document.getElementById('tgChatId'))document.getElementById('tgChatId').value=tc;}catch(e){}
 
@@ -2664,17 +2856,19 @@ const PB_URL = 'https://shoonyhan.mooo.com';
 // 앱 전용 계정. 클라이언트 코드라 완전한 비밀은 불가능하므로
 // PocketBase API Rule을 이 계정 ID로 고정해 피해 범위를 제한함 (아래 안내 참고)
 const PB_EMAIL = 'app@shoonyhan.com';
-const PB_PASSWORD = atob('c2hvb255aGFuMjAyNg==');
+// 비밀번호는 코드에 넣지 않고, 부모 화면에서 기기마다 한 번 입력해 이 기기에만 저장
+function pbPassword(){ try{ return localStorage.getItem('pb_pw')||''; }catch(e){ return ''; } }
 let pbToken = null;
 let pbOnline = false;
 
 // 자동 로그인
 async function pbLogin(){
   try{
+    if(!pbPassword()) throw new Error('no password on this device');
     const res = await fetch(PB_URL + '/api/collections/users/auth-with-password', {
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({identity:PB_EMAIL, password:PB_PASSWORD})
+      body:JSON.stringify({identity:PB_EMAIL, password:pbPassword()})
     });
     if(!res.ok) throw new Error('login failed');
     const data = await res.json();
@@ -2748,6 +2942,7 @@ function getProgressSnapshot(){
     stats, hist, earnedBadges, stickers, totalStars, streak,
     lastStudyDate, wrongNotes, coins, monDex, pets, petEquipped, adv, petXp,
     missions:{[todayKey]:missionProgress},
+    bb: bbSnapshot(),
     _updated: Date.now()
   };
 }
@@ -2788,6 +2983,7 @@ async function cloudLoadProgress(){
       if(cloud.adv && typeof cloud.adv.stage==='number'){ adv.stage=Math.max(adv.stage,cloud.adv.stage); Object.keys(cloud.adv.stars||{}).forEach(k=>{adv.stars[k]=Math.max(adv.stars[k]||0,cloud.adv.stars[k]);}); }
       if(cloud.petXp) Object.keys(cloud.petXp).forEach(k=>{petXp[k]=Math.max(petXp[k]||0,cloud.petXp[k]);});
       if(cloud.missions && cloud.missions[todayKey]) missionProgress = cloud.missions[todayKey];
+      if(cloud.bb) bbApplySnapshot(cloud.bb);
       // 로컬에도 반영
       save();
       try{localStorage.setItem('wn',JSON.stringify(wrongNotes));}catch(e){}
@@ -2801,6 +2997,7 @@ async function cloudLoadProgress(){
         if(active.id==='badgesScreen')renderBadges();
         if(active.id==='mapScreen')renderMap();
         if(active.id==='collectionScreen')renderCollection();
+        if(active.id==='dictBossScreen'&&window.BB)BB.mount(document.getElementById('bb-app'));
       }
       console.log('클라우드 진행도 불러옴 (별 '+totalStars+'개)');
     } else {
@@ -2931,6 +3128,655 @@ window.addEventListener('beforeinstallprompt',e=>{
   if(hbtns) hbtns.appendChild(installBtn);
 });
 
+</script>
+<script>window.BB_NO_AUTOMOUNT=true;</script>
+<script id="bb-script">
+(function () {
+  'use strict';
+
+  // ---------- 저장 키 (기존 앱과 겹치지 않게 bb_ 로 시작) ----------
+  var KEY = {
+    week: 'bb_week',          // {id, label, testDate, sentences:[{id,text}], createdAt}
+    srs: 'bb_srs',            // {문장id: {box,due,streak,attempts,wrongs,last,lastDay,lastOkDay,lastWrongDay}}
+    prog: 'bb_progress',      // {weekId, stages:{0:true}, boss:false, stickers:[], reviews:{날짜:true}, playDays:{날짜:true}}
+    settings: 'bb_settings',  // {space, punct, rate, sound}
+    stars: 'bb_stars',        // 기본 별 저장소 (hooks.addStars 를 바꾸면 쓰지 않음)
+    history: 'bb_history',    // 지난 주 요약 최대 10개
+    report: 'bb_report_sent'  // 시험 전날 알림을 보낸 시험일
+  };
+
+  function load(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} try { if (hooks && hooks.onSave) hooks.onSave(k); } catch (e) {} }
+
+  // ---------- 기존 앱과 연결하는 자리 ----------
+  var hooks = {
+    addStars: function (n) { var s = (+load(KEY.stars, 0) || 0) + n; save(KEY.stars, s); return s; },
+    getStars: function () { return +load(KEY.stars, 0) || 0; },
+    addWrongNote: function (text) { /* 기존 오답노트(wn)와 연결: wrongNotes.push(...) */ },
+    checkParentGate: null,    // 기존 부모 PIN 을 쓰려면 () => Promise<boolean>
+    sendParentReport: function (text) { // 기존 텔레그램 발송 함수와 연결. 지금은 보내지 않음.
+      if (window.console) console.log('[받아쓰기 보스전] 부모 알림 (아직 발송 연결 안 됨)\n' + text);
+      return false;
+    }
+  };
+
+  // ---------- 날짜 (기기 현지 시간 기준) ----------
+  var qs = new URLSearchParams(location.search);
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function localDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function today() { var o = qs.get('today'); return /^\d{4}-\d{2}-\d{2}$/.test(o || '') ? o : localDate(new Date()); }
+  function addDays(s, n) { var p = s.split('-'); var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function diffDays(a, b) { var pa = a.split('-'), pb = b.split('-'); return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 864e5); }
+  function fmtDate(s) { var p = s.split('-'); var w = '일월화수목금토'[new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).getUTCDay()]; return (+p[1]) + '월 ' + (+p[2]) + '일(' + w + ')'; }
+
+  // ---------- 상태 ----------
+  var week, srs, prog, settings, root, battle = null;
+  function loadAll() {
+    week = load(KEY.week, null);
+    srs = load(KEY.srs, {});
+    settings = Object.assign({ space: true, punct: false, rate: 0.85, sound: true }, load(KEY.settings, {}));
+    prog = load(KEY.prog, null);
+    if (!prog || !week || prog.weekId !== week.id) prog = { weekId: week ? week.id : null, stages: {}, boss: false, stickers: [], reviews: {}, playDays: {} };
+  }
+  function saveProg() { save(KEY.prog, prog); }
+
+  // ---------- 문장 붙여넣기 ----------
+  function parseSentences(text) {
+    return String(text || '').split(/\r?\n/).map(function (l) {
+      return l.replace(/^\s*(?:\d{1,2}\s*[.)．:、]|[①-⑳]|[-•·*▶︎●○])\s*/, '').replace(/\s+/g, ' ').trim();
+    }).filter(Boolean).slice(0, 30);
+  }
+
+  // ---------- 채점 ----------
+  var PUNCT = /[.,!?~…·:;"'“”‘’。、]/g;
+  function norm(s, opt) {
+    s = String(s || '').normalize('NFC').replace(/[​-‍﻿]/g, '').trim().replace(/\s+/g, ' ');
+    if (!opt.punct) s = s.replace(PUNCT, '').replace(/\s+/g, ' ').trim();
+    if (!opt.space) s = s.replace(/\s/g, '');
+    return s;
+  }
+  function grade(ans, target, st) {
+    var strictEq = norm(ans, { space: true, punct: true }) === norm(target, { space: true, punct: true });
+    var lettersEq = norm(ans, { space: false, punct: false }) === norm(target, { space: false, punct: false });
+    var noPunctEq = norm(ans, { space: true, punct: false }) === norm(target, { space: true, punct: false });
+    var spaceOk = norm(ans, { space: true, punct: false }) === norm(target, { space: true, punct: false });
+    var punctOk = norm(ans, { space: false, punct: true }) === norm(target, { space: false, punct: true });
+    var ok = norm(ans, st) === norm(target, st);
+    var kind = strictEq ? null : !lettersEq ? 'spell' : !spaceOk && !punctOk ? 'both' : !spaceOk ? 'space' : 'punct';
+    return { ok: ok, kind: kind, noPunctEq: noPunctEq };
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // 아이가 놓친 글자와 띄어쓰기를 정답 위에 표시
+  function diffHTML(ans, target) {
+    var a = Array.from(String(ans).normalize('NFC').trim().replace(/\s+/g, ' ')), b = Array.from(target);
+    var m = a.length, n = b.length, dp = [], i, j;
+    for (i = 0; i <= m; i++) dp.push(new Uint16Array(n + 1));
+    for (i = m - 1; i >= 0; i--) for (j = n - 1; j >= 0; j--) dp[i][j] = a[i] === b[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+    var hit = new Array(n).fill(false); i = 0; j = 0;
+    while (i < m && j < n) { if (a[i] === b[j]) { hit[j] = true; i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) i++; else j++; }
+    return b.map(function (c, k) {
+      if (c === ' ') return hit[k] ? ' ' : '<b class="miss sp">∨</b>';
+      return hit[k] ? esc(c) : '<b class="miss">' + esc(c) + '</b>';
+    }).join('');
+  }
+  var CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  function chosung(s) { return Array.from(s).map(function (c) { var k = c.charCodeAt(0) - 0xac00; return k >= 0 && k < 11172 ? CHO[Math.floor(k / 588)] : c; }).join(''); }
+  function boxes(s) { return Array.from(s).map(function (c) { return /\s/.test(c) ? '  ' : /[가-힣A-Za-z0-9]/.test(c) ? '□' : c; }).join(''); }
+
+  // ---------- 시험일 맞춤 반복 ----------
+  function recordAnswer(id, ok) {
+    var t = today();
+    var r = srs[id] || { box: 0, due: null, streak: 0, attempts: 0, wrongs: 0, last: null, lastDay: null, lastOkDay: null, lastWrongDay: null };
+    r.attempts++; r.lastDay = t; r.last = ok;
+    if (ok) {
+      r.streak++; r.lastOkDay = t;
+      if (r.streakDay !== t) {                         // 하루에 한 번만 간격을 늘림
+        r.streakDay = t; r.dayStreak = (r.dayStreak || 0) + 1;
+        r.box = Math.min(r.box + 1, 3);
+        var due = addDays(t, [1, 1, 2, 3][r.box]);
+        if (week && week.testDate) {
+          var eve = addDays(week.testDate, -1);
+          if (t < eve && due > eve) due = eve;        // 시험 전날 한 번 더
+        }
+        r.due = due;
+      }
+    } else {
+      r.streak = 0; r.dayStreak = 0; r.streakDay = null; r.wrongs++; r.box = 0; r.lastWrongDay = t; r.due = addDays(t, 1);
+    }
+    srs[id] = r; save(KEY.srs, srs);
+    prog.playDays[t] = true; saveProg();
+  }
+  function status(id) {
+    var r = srs[id];
+    if (!r || !r.attempts) return 'new';
+    return r.last === true && (r.dayStreak || 0) >= 2 ? 'stable' : 'shaky';   // 틀린 뒤로 서로 다른 이틀 연속 맞힘
+  }
+  function dueList() {
+    if (!week) return [];
+    var t = today();
+    if (week.testDate && t > week.testDate) return [];
+    return week.sentences.filter(function (s) { var r = srs[s.id]; return r && r.attempts && r.due && r.due <= t; });
+  }
+  function isEve() { return week && week.testDate && today() === addDays(week.testDate, -1); }
+
+  // ---------- 부모 요약 ----------
+  function buildSummary() {
+    if (!week) return '이번 주 받아쓰기 문장이 아직 없어요.';
+    var list = week.sentences.map(function (s, i) { return { n: i + 1, s: s, st: status(s.id) }; });
+    var stable = list.filter(function (x) { return x.st === 'stable'; });
+    var shaky = list.filter(function (x) { return x.st !== 'stable'; });
+    var head = '[받아쓰기' + (week.label ? ' ' + week.label : '') + (week.testDate ? ' · 시험 ' + fmtDate(week.testDate) : '') + ']';
+    var out = head + '\n' + list.length + '개 중 ' + stable.length + '개 안정, ' + shaky.length + '개 불안';
+    if (shaky.length) {
+      out += '\n\n불안한 문장';
+      shaky.forEach(function (x) {
+        var r = srs[x.s.id];
+        out += '\n' + x.n + '. ' + x.s.text + (x.st === 'new' ? ' (아직 안 풀어 봄)' : ' (틀림 ' + r.wrongs + '번' + (r.last ? ', 최근엔 맞힘' : '') + ')');
+      });
+    }
+    out += '\n\n오늘 연습: ' + (prog.playDays[today()] ? '했어요' : '아직 안 했어요');
+    return out;
+  }
+  function checkEveReport() {
+    if (!isEve()) return;
+    if (load(KEY.report, null) === week.testDate) return;
+    var sent = false;
+    try { sent = hooks.sendParentReport(buildSummary()) === true; } catch (e) {}
+    if (sent) save(KEY.report, week.testDate);
+  }
+
+  // ---------- 소리 ----------
+  var voice = null, actx = null;
+  function pickVoice() {
+    if (!('speechSynthesis' in window)) return;
+    var vs = speechSynthesis.getVoices() || [];
+    voice = vs.find(function (v) { return /^ko[-_]KR/i.test(v.lang); }) || vs.find(function (v) { return /^ko/i.test(v.lang); }) || null;
+  }
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function speak(text, rate) {
+    if (!('speechSynthesis' in window)) { toast('이 기기는 소리 읽기가 안 돼요. 부모님이 읽어 주세요!'); return; }
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR'; if (voice) u.voice = voice; u.rate = rate || settings.rate; u.pitch = 1.05;
+    speechSynthesis.speak(u);
+  }
+  function beep(freqs, dur, type) {
+    if (!settings.sound) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = actx.currentTime; dur = dur || 0.11;
+      freqs.forEach(function (f, i) {
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type || 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t + i * dur);
+        g.gain.exponentialRampToValueAtTime(0.18, t + i * dur + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (i + 1) * dur);
+        o.connect(g); g.connect(actx.destination); o.start(t + i * dur); o.stop(t + (i + 1) * dur + 0.03);
+      });
+    } catch (e) {}
+  }
+  var SFX = {
+    hit: function () { beep([660, 880, 1320], 0.08, 'triangle'); },
+    eat: function () { beep([300, 220], 0.14, 'square'); },
+    win: function () { beep([523, 659, 784, 1047, 784, 1047], 0.12, 'triangle'); },
+    tap: function () { beep([880], 0.05); }
+  };
+
+  // ---------- 몬스터 그림 ----------
+  var MINIS = [
+    { name: '콩콩몽', color: '#8fe3a8', belly: '#d8f8e0', intro: '나는 콩콩몽! 글자를 콩콩 숨겨 놨지~ 찾아봐!' },
+    { name: '말랑몽', color: '#ffa8c8', belly: '#ffe1ec', intro: '말랑말랑~ 나한테서 글자를 되찾을 수 있을까?' },
+    { name: '뿌잉몽', color: '#9fd6ff', belly: '#e1f3ff', intro: '뿌잉! 내 글자 맞히면 깜짝 놀랄 거야!' },
+    { name: '쫀득몽', color: '#ffd76b', belly: '#fff2c6', intro: '쫀득쫀득~ 글자 하나도 안 돌려줄 거야!' },
+    { name: '몽글몽', color: '#ffb48a', belly: '#ffe6d6', intro: '몽글몽글~ 내 글자도 찾아볼래?' }
+  ];
+  var BOSS = { name: '왕꿀꺽몽', color: '#b79cff', belly: '#ece4ff', boss: true,
+    intro: '크하하! 이번 주 받아쓰기 글자는 내가 다 꿀꺽했지! 하나씩 맞혀서 되찾아 봐!' };
+  var REVIEWER = { name: '복습 꼬마몽', color: '#7fd8d0', belly: '#dcf7f4', intro: '또 만났네! 지난번에 헷갈린 문장, 오늘은 맞힐 수 있지?' };
+  var EVE = { name: '왕꿀꺽몽 (총복습)', color: '#ff9fc6', belly: '#ffe6f0', boss: true,
+    intro: '내일이 시험이지? 마지막으로 다 덤벼 봐! 다 맞히면 내일은 문제없어!' };
+
+  function monsterSVG(m, mood) {
+    mood = mood || 'normal';
+    var eyes, mouth, ink = '#3d2d47';
+    if (mood === 'happy') {
+      eyes = '<path d="M62 98 Q75 82 88 98" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M112 98 Q125 82 138 98" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+    } else if (mood === 'hurt') {
+      eyes = '<path d="M64 86 L86 96 L64 106" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M136 86 L114 96 L136 106" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+    } else if (mood === 'dizzy') {
+      eyes = '<path d="M75 96 m-11 0 a11 11 0 1 0 22 0 a8 8 0 1 0 -16 0 a5 5 0 1 0 10 0" stroke="' + ink + '" stroke-width="4" fill="none"/><path d="M125 96 m-11 0 a11 11 0 1 0 22 0 a8 8 0 1 0 -16 0 a5 5 0 1 0 10 0" stroke="' + ink + '" stroke-width="4" fill="none"/>';
+    } else {
+      eyes = '<ellipse cx="75" cy="96" rx="12" ry="14" fill="' + ink + '"/><ellipse cx="125" cy="96" rx="12" ry="14" fill="' + ink + '"/><circle cx="79" cy="90" r="5" fill="#fff"/><circle cx="129" cy="90" r="5" fill="#fff"/><circle cx="71" cy="102" r="2.5" fill="#fff"/><circle cx="121" cy="102" r="2.5" fill="#fff"/>';
+    }
+    if (mood === 'eat') {
+      eyes = '<path d="M62 98 Q75 82 88 98" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M112 98 Q125 82 138 98" stroke="' + ink + '" stroke-width="6" fill="none" stroke-linecap="round"/>';
+      mouth = '<ellipse cx="100" cy="127" rx="20" ry="16" fill="#6b2b45"/><ellipse cx="100" cy="135" rx="11" ry="6" fill="#ff86a6"/><text x="100" y="128" font-size="13" text-anchor="middle" fill="#fff" font-weight="900">가</text>';
+    } else if (mood === 'hurt') {
+      mouth = '<path d="M84 128 q8 -7 16 0 q8 7 16 0" stroke="' + ink + '" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    } else if (mood === 'dizzy') {
+      mouth = '<ellipse cx="100" cy="128" rx="7" ry="8" fill="#6b2b45"/>';
+    } else {
+      mouth = '<path d="M86 120 Q100 134 114 120" stroke="' + ink + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        (m.boss ? '<path d="M90 123 l4 7 l4 -6 z M110 123 l-4 7 l-4 -6 z" fill="#fff"/>' : '');
+    }
+    var top = m.boss
+      ? '<path d="M62 34 L70 6 L86 26 L100 0 L114 26 L130 6 L138 34 Z" fill="#ffd54d" stroke="#e8a900" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="16" r="5" fill="#ff6f9f"/>'
+      : '<path d="M100 26 Q96 10 104 4" stroke="' + m.color + '" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="104" cy="5" r="7" fill="#fff59a" stroke="' + m.color + '" stroke-width="3"/>';
+    var sweat = mood === 'hurt' ? '<path d="M150 70 q8 12 0 18 q-8 -6 0 -18z" fill="#9fdcff"/>' : '';
+    return '<svg viewBox="0 0 200 180" aria-hidden="true">' +
+      '<ellipse cx="100" cy="174" rx="62" ry="7" fill="rgba(0,0,0,.08)"/>' +
+      '<ellipse cx="68" cy="164" rx="20" ry="11" fill="' + m.color + '"/><ellipse cx="132" cy="164" rx="20" ry="11" fill="' + m.color + '"/>' +
+      '<path d="M100 26 C152 26 182 64 182 108 C182 150 148 170 100 170 C52 170 18 150 18 108 C18 64 48 26 100 26Z" fill="' + m.color + '"/>' +
+      '<ellipse cx="100" cy="138" rx="48" ry="28" fill="' + m.belly + '"/>' +
+      '<ellipse cx="60" cy="58" rx="14" ry="8" fill="rgba(255,255,255,.55)" transform="rotate(-30 60 58)"/>' +
+      top + eyes +
+      '<ellipse cx="56" cy="118" rx="11" ry="7" fill="#ff8fb0" opacity=".55"/><ellipse cx="144" cy="118" rx="11" ry="7" fill="#ff8fb0" opacity=".55"/>' +
+      mouth + sweat + '</svg>';
+  }
+
+  // ---------- 화면 도우미 ----------
+  function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
+  function toast(msg) {
+    var old = root.querySelector('.toast'); if (old) old.remove();
+    var t = el('<div class="toast">' + esc(msg) + '</div>'); root.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2400);
+  }
+  function confetti(n) {
+    var cols = ['#ff8fb8', '#8fd3ff', '#7fe0b8', '#ffe27a', '#b79cff', '#ffb48a'];
+    for (var i = 0; i < (n || 50); i++) {
+      var c = el('<i class="cf"></i>');
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.background = cols[i % cols.length];
+      c.style.animationDuration = (1.6 + Math.random() * 1.6) + 's';
+      c.style.animationDelay = (Math.random() * 0.5) + 's';
+      root.appendChild(c);
+      (function (c) { setTimeout(function () { c.remove(); }, 4000); })(c);
+    }
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function stageList() {
+    if (!week) return [];
+    var s = week.sentences, n = s.length, k = Math.max(1, Math.ceil(n / 4)), out = [], at = 0;
+    for (var i = 0; i < k; i++) { var size = Math.floor(n / k) + (i < n % k ? 1 : 0); out.push(s.slice(at, at + size)); at += size; }
+    return out;
+  }
+  var STICKERS = ['🍓', '🐣', '🌈', '🍩', '🦄', '🍀', '🐰'];
+
+  // ---------- 첫 화면 (지도) ----------
+  function renderHome() {
+    battle = null;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    var stars = hooks.getStars();
+    var h = '<div class="scr"><div class="top"><span class="pill">⭐ ' + stars + '</span><span class="pill">' + (prog.stickers.join('') || '스티커 0') + '</span></div>';
+    if (!week || !week.sentences.length) {
+      h += '<div class="card empty"><div class="big">📝</div><h1>받아쓰기 보스전</h1><p class="sub">부모님이 이번 주 받아쓰기 문장을 넣어 주면<br>몬스터들이 나타나요!</p></div>';
+      h += '<button class="btn" data-act="parent">부모님, 문장 넣기</button></div>';
+      root.innerHTML = h; return;
+    }
+    var t = today(), dd = week.testDate ? diffDays(t, week.testDate) : null;
+    h += '<h1>받아쓰기 보스전 ' + (week.label ? '<small style="font-size:16px;color:var(--soft)">' + esc(week.label) + '</small>' : '') + '</h1>';
+    h += '<p class="sub">' + (dd == null ? '시험 날짜를 부모님이 넣어 주세요' : dd > 0 ? '<span class="dday">시험 D-' + dd + '</span> ' + fmtDate(week.testDate) : dd === 0 ? '<span class="dday">오늘 시험!</span> 잘할 수 있어!' : '시험 끝! 수고했어요 🎉') + '</p>';
+    var due = dueList();
+    if (isEve()) {
+      h += '<div class="banner eve"><span class="em">🔔</span><span class="grow">내일 시험!<br><small>왕꿀꺽몽 총복습</small></span><button data-act="eve">도전!</button></div>';
+    } else if (due.length) {
+      h += '<div class="banner review"><span class="em">🔁</span><span class="grow">오늘의 복습 ' + due.length + '문장<br><small>복습 꼬마몽이 기다려요</small></span><button data-act="review">가기</button></div>';
+    } else if (prog.reviews[t]) {
+      h += '<div class="banner review"><span class="em">✅</span><span class="grow">오늘 복습 끝! 최고야!</span></div>';
+    }
+    h += '<div class="map">';
+    var st = stageList();
+    st.forEach(function (list, i) {
+      var open = i === 0 || prog.stages[i - 1], done = prog.stages[i], m = MINIS[i % MINIS.length];
+      h += '<button class="node' + (open ? '' : ' locked') + '" data-act="stage" data-i="' + i + '"' + (open ? '' : ' disabled') + '>' +
+        '<span class="mini">' + monsterSVG(m, done ? 'dizzy' : 'normal') + '</span><span><div class="nm">' + (i + 1) + '단계 ' + m.name + '</div><div class="ds">' + list.length + '문장</div></span>' +
+        '<span class="st">' + (done ? STICKERS[i % STICKERS.length] : open ? '▶️' : '🔒') + '</span></button>';
+    });
+    var bossOpen = st.every(function (_, i) { return prog.stages[i]; });
+    h += '<button class="node boss' + (bossOpen ? '' : ' locked') + '" data-act="boss"' + (bossOpen ? '' : ' disabled') + '>' +
+      '<span class="mini">' + monsterSVG(BOSS, prog.boss ? 'dizzy' : 'normal') + '</span><span><div class="nm">보스 ' + BOSS.name + '</div><div class="ds">' + (bossOpen ? '이번 주 문장 ' + week.sentences.length + '개 전부!' : '앞 단계를 모두 깨면 열려요') + '</div></span>' +
+      '<span class="st">' + (prog.boss ? '👑' : bossOpen ? '⚔️' : '🔒') + '</span></button>';
+    h += '</div><button class="parentlink" data-act="parent">부모님 화면</button></div>';
+    root.innerHTML = h;
+  }
+
+  // ---------- 부모 확인 ----------
+  function parentGate() {
+    if (typeof hooks.checkParentGate === 'function') return Promise.resolve(hooks.checkParentGate());
+    return new Promise(function (res) {
+      var a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+      var s = el('<div class="sheet"><div class="in"><h2>부모님 확인</h2><p class="sub">' + a + ' × ' + b + ' = ?</p>' +
+        '<input type="number" inputmode="numeric" class="ans" autocomplete="off"><div class="row"><button class="btn ghost small" data-x="no">닫기</button><button class="btn small" data-x="ok">확인</button></div></div></div>');
+      root.appendChild(s);
+      var inp = s.querySelector('input'); inp.focus();
+      function done(v) { s.remove(); res(v); }
+      s.addEventListener('click', function (e) {
+        var x = e.target.getAttribute('data-x');
+        if (x === 'no') done(false);
+        if (x === 'ok') { if (+inp.value === a * b) done(true); else { inp.value = ''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); } }
+      });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') s.querySelector('[data-x=ok]').click(); });
+    });
+  }
+
+  // ---------- 부모 화면 ----------
+  function renderParent() {
+    var text = week ? week.sentences.map(function (s, i) { return (i + 1) + '. ' + s.text; }).join('\n') : '';
+    var h = '<div class="scr"><div class="top"><button class="pill" data-act="home">← 아이 화면</button><span class="pill">부모님</span></div>';
+    h += '<div class="card"><h1 style="font-size:20px">이번 주 급수표</h1><p class="sub" style="margin:0">한 줄에 한 문장씩 붙여 넣으세요. 앞의 번호(1. 2.)는 알아서 지워요.</p>';
+    h += '<label for="bb-sent">문장</label><textarea id="bb-sent" placeholder="1. 하늘이 맑고 파랗습니다.\n2. 동생과 함께 공원에 갔어요.">' + esc(text) + '</textarea>';
+    h += '<div class="row"><div><label for="bb-label">급수 이름 (선택)</label><input type="text" id="bb-label" placeholder="예: 5급" value="' + esc(week ? week.label || '' : '') + '"></div>';
+    h += '<div><label for="bb-date">시험 날짜</label><input type="date" id="bb-date" value="' + esc(week ? week.testDate || '' : '') + '"></div></div>';
+    h += '<div style="height:12px"></div><button class="btn mint" data-act="saveweek">저장하고 몬스터 만들기</button></div>';
+
+    h += '<div class="card"><h1 style="font-size:20px">채점 설정</h1>' +
+      '<div class="toggle"><span>띄어쓰기도 채점</span><input type="checkbox" id="bb-sp"' + (settings.space ? ' checked' : '') + '></div>' +
+      '<div class="toggle"><span>문장부호(. ? !)도 채점</span><input type="checkbox" id="bb-pu"' + (settings.punct ? ' checked' : '') + '></div>' +
+      '<div class="toggle"><span>효과음</span><input type="checkbox" id="bb-snd"' + (settings.sound ? ' checked' : '') + '></div>' +
+      '<div class="toggle"><span>읽는 속도</span><select id="bb-rate" style="font-size:16px;border-radius:10px;padding:6px">' +
+      [[0.7, '느리게'], [0.85, '보통'], [1, '빠르게']].map(function (r) { return '<option value="' + r[0] + '"' + (settings.rate === r[0] ? ' selected' : '') + '>' + r[1] + '</option>'; }).join('') +
+      '</select></div><p class="sub" style="margin:8px 0 0;font-size:13px">채점하지 않는 항목이 틀리면 정답으로 치고 "시험에선 조심!"이라고만 알려 줘요.</p></div>';
+
+    if (week && week.sentences.length) {
+      var sum = buildSummary();
+      h += '<div class="card"><h1 style="font-size:20px">시험 대비 상태</h1><div class="slist">' + week.sentences.map(function (s, i) {
+        var st = status(s.id), r = srs[s.id];
+        return '<div><span class="tag ' + st + '">' + { stable: '안정', shaky: '불안', new: '안 함' }[st] + '</span><span>' + (i + 1) + '. ' + esc(s.text) +
+          (r && r.attempts ? ' <small style="color:var(--soft)">(맞힘 ' + (r.attempts - r.wrongs) + ' · 틀림 ' + r.wrongs + ')</small>' : '') + '</span></div>';
+      }).join('') + '</div>';
+      h += '<label>시험 전날 보낼 알림 문구</label><pre class="sum" id="bb-sum">' + esc(sum) + '</pre>';
+      h += '<div class="row"><button class="btn ghost small" data-act="copysum">복사</button><button class="btn sky small" data-act="sendsum">알림 보내기</button></div>';
+      h += '<p class="sub" style="margin:8px 0 0;font-size:13px">시험 전날 앱을 열면 이 문구로 자동 알림을 한 번 보내요 (발송 연결 후).</p></div>';
+      h += '<button class="btn ghost small" data-act="resetprog">이번 주 진행 기록 지우기</button>';
+    }
+    h += '</div>';
+    root.innerHTML = h;
+    ['bb-sp', 'bb-pu', 'bb-snd', 'bb-rate'].forEach(function (id) {
+      root.querySelector('#' + id).addEventListener('change', function () {
+        settings.space = root.querySelector('#bb-sp').checked;
+        settings.punct = root.querySelector('#bb-pu').checked;
+        settings.sound = root.querySelector('#bb-snd').checked;
+        settings.rate = +root.querySelector('#bb-rate').value;
+        save(KEY.settings, settings); toast('설정을 저장했어요');
+      });
+    });
+  }
+  function saveWeek() {
+    var lines = parseSentences(root.querySelector('#bb-sent').value);
+    var date = root.querySelector('#bb-date').value, label = root.querySelector('#bb-label').value.trim();
+    if (!lines.length) { toast('문장을 한 줄 이상 넣어 주세요'); return; }
+    var same = week && week.sentences.length === lines.length && week.sentences.every(function (s, i) { return s.text === lines[i]; });
+    if (same) {
+      week.testDate = date || null; week.label = label;
+    } else {
+      if (week && week.sentences.length) {
+        var hist = load(KEY.history, []); hist.unshift({ label: week.label, testDate: week.testDate, summary: buildSummary() }); save(KEY.history, hist.slice(0, 10));
+      }
+      var id = 'w' + Date.now().toString(36);
+      week = { id: id, label: label, testDate: date || null, createdAt: today(), sentences: lines.map(function (t, i) { return { id: id + '_' + i, text: t }; }) };
+      srs = {}; save(KEY.srs, srs);
+      prog = { weekId: id, stages: {}, boss: false, stickers: [], reviews: {}, playDays: {} }; saveProg();
+    }
+    save(KEY.week, week);
+    toast(same ? '날짜와 이름을 바꿨어요' : '몬스터 ' + (stageList().length + 1) + '마리가 나타났어요!');
+    renderParent();
+  }
+
+  // ---------- 전투 ----------
+  function startBattle(mode, idx) {
+    var list, mon;
+    if (mode === 'stage') { list = stageList()[idx]; mon = MINIS[idx % MINIS.length]; }
+    else if (mode === 'boss') { list = shuffle(week.sentences); mon = BOSS; }
+    else if (mode === 'eve') { list = shuffle(week.sentences); mon = EVE; }
+    else { list = shuffle(dueList()); mon = REVIEWER; }
+    if (!list || !list.length) { renderHome(); return; }
+    battle = { mode: mode, idx: idx, mon: mon, queue: list.map(function (s) { return { s: s, tries: 0, wrongStreak: 0 }; }),
+      total: list.length, hp: list.length, done: [], combo: 0, best: 0, first: 0, stars: 0, cur: null, busy: false };
+    renderBattle();
+    say(mon.intro);
+    var s = el('<div class="sheet"><div class="in center"><div style="width:140px;height:126px;margin:0 auto">' + monsterSVG(mon, 'normal') + '</div>' +
+      '<h2>' + esc(mon.name) + ' 등장!</h2><p class="sub">' + esc(mon.intro) + '</p><p class="sub">문장 ' + list.length + '개를 듣고 써서 글자를 되찾자!</p>' +
+      '<button class="btn" data-x="go">시작!</button></div></div>');
+    root.appendChild(s);
+    s.querySelector('[data-x=go]').addEventListener('click', function () { s.remove(); SFX.tap(); nextItem(); });
+  }
+  function renderBattle() {
+    var b = battle, m = b.mon;
+    var h = '<div class="scr"><div class="top"><button class="pill" data-act="quit">← 지도</button><span class="pill">⭐ ' + hooks.getStars() + '</span></div>' +
+      '<div class="arena' + (m.boss ? ' bossbg' : '') + '"><span class="mname">' + esc(m.name) + '</span><div class="hp"><i style="width:100%"></i></div>' +
+      '<div class="combo"></div><div class="mon">' + monsterSVG(m, 'normal') + '</div></div>' +
+      '<div class="prog"></div>' +
+      '<div class="card ask"><div class="lbl"></div><div class="hear"><button data-act="listen">🔊 듣기</button><button class="slow" data-act="slow">🐢 천천히</button></div>' +
+      '<div class="hintbox"></div>' +
+      '<input class="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="들은 대로 써 보세요">' +
+      '<button class="btn" data-act="submit">확인!</button></div></div>';
+    root.innerHTML = h;
+    var inp = root.querySelector('.ans');
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); submit(); } });
+    updateHud();
+  }
+  function updateHud() {
+    var b = battle; if (!b) return;
+    var bar = root.querySelector('.hp i'); if (bar) bar.style.width = Math.max(0, b.hp / b.total * 100) + '%';
+    var p = root.querySelector('.prog');
+    if (p) {
+      var dots = ''; for (var i = 0; i < b.total; i++) dots += '<b class="' + (i < b.done.length ? 'ok' : i === b.done.length && b.cur ? 'now' : '') + '"></b>';
+      p.innerHTML = dots;
+    }
+    var c = root.querySelector('.combo'); if (c) c.textContent = b.combo >= 2 ? '콤보 ×' + b.combo + '!' : '';
+  }
+  function say(text) {
+    var a = root.querySelector('.arena'); if (!a) return;
+    var old = a.querySelector('.bubble'); if (old) old.remove();
+    a.appendChild(el('<div class="bubble">' + esc(text) + '</div>'));
+  }
+  function setMood(mood, cls, ms) {
+    var mon = root.querySelector('.mon'); if (!mon || !battle) return;
+    mon.innerHTML = monsterSVG(battle.mon, mood);
+    if (cls) { mon.classList.remove('hit', 'eat'); void mon.offsetWidth; mon.classList.add(cls); }
+    if (ms) setTimeout(function () { if (battle && mon.isConnected && !mon.classList.contains('out')) { mon.classList.remove('hit', 'eat'); mon.innerHTML = monsterSVG(battle.mon, 'normal'); } }, ms);
+  }
+  function nextItem() {
+    var b = battle; if (!b) return;
+    b.busy = false;
+    b.cur = b.queue.shift() || null;
+    if (!b.cur) { victory(); return; }
+    var it = b.cur;
+    root.querySelector('.lbl').textContent = '남은 문장 ' + (b.queue.length + 1) + '개 · 잘 듣고 써 보세요';
+    var hb = root.querySelector('.hintbox');
+    // 연속으로 틀리면 쉬워짐: 1번 → 칸 수, 2번 → 첫소리, 3번 이상 → 문장을 3초 보여 줌
+    if (it.wrongStreak === 1) hb.innerHTML = '<div class="hint"><small>힌트: 글자 칸</small>' + esc(boxes(it.s.text)) + '</div>';
+    else if (it.wrongStreak === 2) hb.innerHTML = '<div class="hint"><small>힌트: 첫소리</small>' + esc(chosung(it.s.text)) + '</div>';
+    else if (it.wrongStreak >= 3) {
+      hb.innerHTML = '<div class="hint"><small>3초 동안 잘 보고 기억해!</small>' + esc(it.s.text) + '</div>';
+      setTimeout(function () { if (battle && battle.cur === it) hb.innerHTML = '<div class="hint"><small>기억나는 대로 써 봐!</small>' + esc(boxes(it.s.text)) + '</div>'; }, 3000);
+    } else hb.innerHTML = '';
+    var inp = root.querySelector('.ans'); inp.value = ''; inp.focus();
+    updateHud();
+    setTimeout(function () { if (battle && battle.cur === it) speak(it.s.text); }, 350);
+  }
+  var HIT_LINES = ['으앗! 맞았다!', '헉, 어떻게 알았지?', '아야야~ 글자를 뺏겼어!', '대단한데?!', '으으, 또 맞혔어!'];
+  var EAT_LINES = ['헤헤, 이 글자는 냠냠~', '냠! 다시 써서 되찾아 봐!', '꿀꺽! 아깝다~'];
+  function submit() {
+    var b = battle; if (!b || !b.cur || b.busy) return;
+    var inp = root.querySelector('.ans'), val = inp.value;
+    if (!val.trim()) { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); toast('🔊 다시 듣고 들은 대로 써 봐!'); return; }
+    b.busy = true;
+    var it = b.cur, g = grade(val, it.s.text, settings);
+    recordAnswer(it.s.id, g.ok);
+    it.tries++;
+    if (g.ok) {
+      if (it.tries === 1) b.first++;
+      b.combo++; b.best = Math.max(b.best, b.combo);
+      var gain = it.tries === 1 ? 2 : 1; b.stars += gain; hooks.addStars(gain);
+      b.hp--; b.done.push(it);
+      shoot(function () {
+        SFX.hit(); setMood('hurt', 'hit', 650);
+        var a = root.querySelector('.arena'); if (a) { var d = el('<div class="dmg">+' + gain + '⭐</div>'); a.appendChild(d); setTimeout(function () { d.remove(); }, 900); }
+        say(b.combo >= 3 ? '콤보 ' + b.combo + '! 반짝반짝 대단해!' : HIT_LINES[Math.floor(Math.random() * HIT_LINES.length)]);
+        updateHud();
+        var top = root.querySelector('.top .pill:last-child'); if (top) top.textContent = '⭐ ' + hooks.getStars();
+      });
+      if (g.kind && g.kind !== 'spell') toast(g.kind === 'punct' ? '정답! 시험에선 문장부호도 꼭 써 줘요 ✏️' : '정답! 시험에선 띄어쓰기도 조심 ✏️');
+      setTimeout(nextItem, g.kind ? 1700 : 1250);
+    } else {
+      b.combo = 0; it.wrongStreak++;
+      hooks.addWrongNote(it.s.text, val);
+      SFX.eat(); setMood('eat', 'eat', 900);
+      say(EAT_LINES[Math.floor(Math.random() * EAT_LINES.length)]);
+      updateHud();
+      setTimeout(function () { showFix(it, val, g); }, 650);
+    }
+  }
+  function shoot(after) {
+    var from = root.querySelector('[data-act=submit]'), to = root.querySelector('.mon');
+    if (!from || !to) { after(); return; }
+    var fr = from.getBoundingClientRect(), tr = to.getBoundingClientRect();
+    var s = el('<div class="shot">⭐</div>');
+    s.style.left = (fr.left + fr.width / 2 - 17) + 'px'; s.style.top = (fr.top - 10) + 'px';
+    s.style.setProperty('--dx', (tr.left + tr.width / 2 - fr.left - fr.width / 2) + 'px');
+    s.style.setProperty('--dy', (tr.top + tr.height / 2 - fr.top + 10) + 'px');
+    root.appendChild(s);
+    setTimeout(function () { s.remove(); after(); }, 430);
+  }
+  function showFix(it, val, g) {
+    var why = g.kind === 'space' ? '글자는 다 맞았어! 띄어쓰기(∨ 자리)만 다시 보자.' :
+      g.kind === 'punct' ? '글자는 다 맞았어! 문장부호(. ? !)를 확인하자.' :
+      g.kind === 'both' ? '글자는 다 맞았어! 띄어쓰기와 문장부호를 확인하자.' : '분홍색 글자가 달랐어. 천천히 보고 따라 써 보자.';
+    var s = el('<div class="sheet"><div class="in"><h2>앗, 꿀꺽! 글자를 되찾자</h2><p class="sub" style="margin:0">' + why + '</p>' +
+      '<div class="target">' + diffHTML(val, it.s.text) + '</div><div class="mine">내가 쓴 것: ' + esc(val) + '</div>' +
+      '<div class="hear" style="margin-bottom:10px"><button data-x="listen">🔊 다시 듣기</button></div>' +
+      '<input class="ans" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="위 문장을 보고 똑같이 써 보세요">' +
+      '<button class="btn mint" data-x="fix">되찾기!</button><div class="tip">되찾은 문장은 조금 뒤에 한 번 더 나와요. 그때 맞히면 진짜 내 것!</div></div></div>');
+    root.appendChild(s);
+    var inp = s.querySelector('input'); inp.focus();
+    function tryFix() {
+      if (grade(inp.value, it.s.text, { space: true, punct: settings.punct }).ok) {
+        s.remove(); SFX.tap(); toast('되찾았다! 💪');
+        var b = battle; if (!b) return;
+        b.queue.splice(Math.min(2, b.queue.length), 0, it);   // 2문장 뒤에 다시 나옴
+        nextItem();
+      } else { inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); }
+    }
+    s.querySelector('[data-x=fix]').addEventListener('click', tryFix);
+    s.querySelector('[data-x=listen]').addEventListener('click', function () { speak(it.s.text); });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); tryFix(); } });
+  }
+  function victory() {
+    var b = battle, t = today(), sticker = null;
+    var mon = root.querySelector('.mon'); if (mon) { mon.innerHTML = monsterSVG(b.mon, 'dizzy'); mon.classList.add('out'); }
+    say(b.mon.boss ? '으아아~ 글자를 다 돌려줄게! 다음 주에 또 올 거야!' : '졌다~ 글자 돌려줄게!');
+    if (b.mode === 'stage') { if (!prog.stages[b.idx]) { prog.stages[b.idx] = true; prog.stickers.push(STICKERS[b.idx % STICKERS.length]); } }
+    if (b.mode === 'boss') { if (!prog.boss) { prog.boss = true; prog.stickers.push('👑'); } }
+    if (b.mode === 'review' || b.mode === 'eve') prog.reviews[t] = true;
+    saveProg();
+    var bonus = b.mon.boss ? 5 : 2; hooks.addStars(bonus); b.stars += bonus;
+    SFX.win();
+    setTimeout(function () {
+      confetti(b.mon.boss ? 90 : 50);
+      var nextTxt = b.mode === 'stage' ? (b.idx + 1 < stageList().length ? '다음 몬스터가 기다려요!' : '이제 보스 ' + BOSS.name + '가 열렸어요!') :
+        b.mode === 'boss' ? '틀렸던 문장은 내일 복습 꼬마몽이 다시 가져와요.' : '내일도 만나요!';
+      var s = el('<div class="sheet"><div class="in center result"><div class="big">' + (b.mon.boss ? '👑' : '🎉') + '</div><h2>' + esc(b.mon.name) + ' 물리쳤다!</h2>' +
+        '<div class="card" style="text-align:left;box-shadow:none;background:#fff8fc">' +
+        '<div class="stat"><span>한 번에 맞힌 문장</span><b>' + b.first + ' / ' + b.total + '</b></div>' +
+        '<div class="stat"><span>최고 콤보</span><b>' + b.best + '</b></div>' +
+        '<div class="stat"><span>받은 별</span><b>⭐ ' + b.stars + '</b></div></div>' +
+        '<p class="sub">' + nextTxt + '</p><button class="btn" data-x="home">지도로 가기</button></div></div>');
+      root.appendChild(s);
+      s.querySelector('[data-x=home]').addEventListener('click', function () { s.remove(); renderHome(); });
+    }, 1100);
+  }
+  function quitBattle() {
+    var s = el('<div class="sheet"><div class="in center"><h2>그만할까?</h2><p class="sub">지금까지 푼 건 저장돼요. 몬스터는 다음에 다시 만나요.</p>' +
+      '<div class="row"><button class="btn ghost small" data-x="stay">계속하기</button><button class="btn small" data-x="go">지도로</button></div></div></div>');
+    root.appendChild(s);
+    s.addEventListener('click', function (e) { var x = e.target.getAttribute('data-x'); if (x === 'stay') s.remove(); if (x === 'go') { s.remove(); renderHome(); } });
+  }
+
+  // ---------- 버튼 연결 ----------
+  function onClick(e) {
+    var t = e.target.closest('[data-act]'); if (!t || !root.contains(t) || t.disabled) return;
+    var a = t.getAttribute('data-act');
+    if (a === 'parent') parentGate().then(function (ok) { if (ok) renderParent(); });
+    else if (a === 'home') renderHome();
+    else if (a === 'saveweek') saveWeek();
+    else if (a === 'stage') startBattle('stage', +t.getAttribute('data-i'));
+    else if (a === 'boss') startBattle('boss');
+    else if (a === 'review') startBattle('review');
+    else if (a === 'eve') startBattle('eve');
+    else if (a === 'listen') { if (battle && battle.cur) speak(battle.cur.s.text); }
+    else if (a === 'slow') { if (battle && battle.cur) speak(battle.cur.s.text, 0.6); }
+    else if (a === 'submit') submit();
+    else if (a === 'quit') quitBattle();
+    else if (a === 'copysum') {
+      var txt = buildSummary();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { toast('복사했어요'); }, function () { toast('복사가 안 돼요. 길게 눌러 복사해 주세요'); });
+    }
+    else if (a === 'sendsum') {
+      var ok = false; try { ok = hooks.sendParentReport(buildSummary()) === true; } catch (er) {}
+      toast(ok ? '알림을 보냈어요' : '아직 알림 발송이 연결되지 않았어요');
+    }
+    else if (a === 'resetprog') {
+      if (confirm('이번 주 진행 기록(단계, 복습 기록)을 지울까요?')) { srs = {}; save(KEY.srs, srs); prog = { weekId: week.id, stages: {}, boss: false, stickers: [], reviews: {}, playDays: {} }; saveProg(); renderParent(); toast('지웠어요'); }
+    }
+  }
+
+  function mount(node) {
+    root = node || document.getElementById('bb-app');
+    if (!root) return;
+    loadAll();
+    if (qs.get('demo') === '1' && !week) {
+      var id = 'wdemo';
+      week = { id: id, label: '예시', testDate: addDays(today(), 4), createdAt: today(), sentences: [
+        '하늘이 맑고 파랗습니다.', '동생과 함께 공원에 갔어요.', '꽃밭에 나비가 날아왔다.', '우리 반 친구들은 모두 착해요.',
+        '할머니께서 맛있는 떡을 주셨다.', '비가 와서 우산을 썼어요.', '어디로 놀러 갈까?', '책을 읽으면 기분이 좋아요.'
+      ].map(function (t, i) { return { id: id + '_' + i, text: t }; }) };
+      save(KEY.week, week); prog = { weekId: id, stages: {}, boss: false, stickers: [], reviews: {}, playDays: {} }; saveProg();
+    }
+    if (!root.__bbBound) { root.addEventListener('click', onClick); root.__bbBound = true; }
+    renderHome();
+    checkEveReport();
+  }
+
+  window.BB = { mount: mount, hooks: hooks, keys: KEY, buildSummary: buildSummary, parseSentences: parseSentences, grade: grade, _today: today };
+  if (!window.BB_NO_AUTOMOUNT) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { mount(); });
+    else mount();
+  }
+})();
+</script>
+<script>
+// ══════════════════════════════════════════
+//  받아쓰기 보스전 연결
+// ══════════════════════════════════════════
+(function(){
+  if(!window.BB) return;
+  const h=BB.hooks;
+  h.addStars=n=>{ totalStars+=n; save(); return totalStars; };
+  h.getStars=()=>totalStars;
+  h.addWrongNote=(sentence,answer)=>{
+    // 같은 문장은 오답 노트에 한 번만 (다른 과목 오답이 밀려나지 않게)
+    wrongNotes=wrongNotes.filter(n=>!(n.subject==='korean'&&n._bb&&n.correct===sentence));
+    wrongNotes.unshift({subject:'korean',question:'🎤 받아쓰기: 바르게 쓴 문장은?',correct:sentence,chosen:(answer||'').trim()||'(빈칸)',explain:'받아쓰기 보스전에서 틀린 문장이에요.',date:new Date().toLocaleDateString('ko-KR'),_bb:1});
+    if(wrongNotes.length>50) wrongNotes=wrongNotes.slice(0,50);
+    try{localStorage.setItem('wn',JSON.stringify(wrongNotes));}catch(e){}
+  };
+  Object.defineProperty(h,'checkParentGate',{configurable:true,enumerable:true,
+    get(){ let pin=null; try{pin=localStorage.getItem('parent_pin');}catch(e){} return pin?()=>bbPinGate(pin):null; },
+    set(v){}});
+  // 시험 전날 텔레그램 알림: 기존 주간 리포트와 같은 봇으로 시험 전날 한 번
+  // (끄려면 localStorage 'bb_tg_on' 을 '0' 으로)
+  h.sendParentReport=text=>{
+    let off=false,token=null,chat=null;
+    try{ off=localStorage.getItem('bb_tg_on')==='0'; token=localStorage.getItem('tg_token'); chat=localStorage.getItem('tg_chat'); }catch(e){}
+    if(off||!token||!chat) return false;
+    sendTelegram('📝 받아쓰기 시험 전날 알림\n\n'+text); return true;
+  };
+  h.onSave=k=>{ if(k!=='bb_stars') scheduleCloudSave(); };
+  // 앱을 켤 때 한 번 붙여서 시험 전날 확인이 돌게 함 (화면은 숨겨진 상태)
+  BB.mount(document.getElementById('bb-app'));
+  updateHomeUI();
+})();
 </script>
 </body>
 </html>
